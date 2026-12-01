@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlie G. Belardo | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    background: #050816;
+    overflow-x: hidden;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at 20% 30%, #17234b 0%, transparent 45%),
+      radial-gradient(ellipse at 80% 70%, #24134c 0%, transparent 45%),
+      linear-gradient(135deg, #030611, #080d23 55%, #100820);
+}
+
+.star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+    animation: twinkle 3s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+.shooting-star {
+    position: fixed;
+    top: 15%;
+    left: 75%;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-35deg);
+    animation: shoot 5s linear infinite;
+    opacity: 0;
+    z-index: -1;
+}
+
+@keyframes shoot {
+    0% { transform: translate(0,0) rotate(-35deg); opacity: 0; }
+    5% { opacity: 1; }
+    15% { transform: translate(-500px,350px) rotate(-35deg); opacity: 0; }
+    100% { opacity: 0; }
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(5,8,22,.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    color: #8c9dff;
+    font-weight: bold;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #9caeff;
+}
+
+section {
+    padding: 110px 10%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tag {
+    color: #9aabff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #91a5ff;
+    text-shadow: 0 0 25px #667bff66;
+}
+
+.hero p {
+    color: #aeb6d0;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 25px;
+    border-radius: 30px;
+    color: white;
+    text-decoration: none;
+    background: linear-gradient(90deg, #536dfe, #a15cff);
+    box-shadow: 0 0 20px #647cff55;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #647cff99;
+}
+
+.profile {
+    width: 280px;
+    height: 280px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid #8096ff;
+    box-shadow: 0 0 40px #657bff55;
+    background: radial-gradient(circle, #28376b, #090e25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aebaff;
+    text-align: center;
+    font-size: 13px;
+}
+
+.heading {
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 45px;
+    color: #a5b4ff;
+}
+
+.about-content {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #5364a755;
+    background: #111831aa;
+    border-radius: 18px;
+    color: #bfc7dd;
+    line-height: 2;
+    text-align: center;
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.skill-card, .project-card {
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #5869a744;
+    border-radius: 16px;
+    background: #111831aa;
+    transition: .3s;
+}
+
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-7px);
+    border-color: #899dff;
+    box-shadow: 0 0 25px #6179ff22;
+}
+
+.skill-card h3 {
+    color: #a8b8ff;
+    margin-bottom: 10px;
+}
+
+.skill-card p, .project-card p {
+    color: #aeb6d0;
+    font-size: 13px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.project-card h3 {
+    color: #a8b8ff;
+    margin-bottom: 12px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #bfc7dd;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #77809e;
+    border-top: 1px solid #ffffff15;
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 11px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .profile {
+        width: 200px;
+        height: 200px;
+    }
+
+    section {
+        padding: 100px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div class="shooting-star"></div>
+
+<nav>
+    <div class="logo">CHARLIE.</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <div class="tag">WELCOME TO MY PORTFOLIO</div>
+        <h1>Hi, I'm <span>Charlie G. Belardo</span></h1>
+        <p>
+            A Computer Science student exploring the world of
+            technology, web development, and creative design.
+            Always learning, creating, and improving.
+        </p>
+        <a href="#about" class="btn">Explore My World</a>
+    </div>
+
+    <div class="profile">
+        YOUR PHOTO HERE
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="heading">About Me</h2>
+    <div class="about-content">
+        Hello! I'm Charlie G. Belardo, a Computer Science student
+        at AISAT Dasmariñas. I'm currently studying technology
+        and developing my skills in programming and web design.
+
+        <br><br>
+
+        I enjoy exploring creative ideas, learning new things,
+        and building projects that help me improve as a future
+        developer.
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="heading">My Skills</h2>
+    <div class="skills">
+        <div class="skill-card">
+            <h3>HTML</h3>
+            <p>Learning web structure and development.</p>
+        </div>
+        <div class="skill-card">
+            <h3>CSS</h3>
+            <p>Exploring layouts and creative designs.</p>
+        </div>
+        <div class="skill-card">
+            <h3>Web Design</h3>
+            <p>Creating simple and aesthetic interfaces.</p>
+        </div>
+        <div class="skill-card">
+            <h3>Problem Solving</h3>
+            <p>Learning logical thinking and solutions.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="heading">My Projects</h2>
+    <div class="projects">
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>My personal website built using HTML and CSS.</p>
+        </div>
+        <div class="project-card">
+            <h3>Future Project</h3>
+            <p>More creative projects coming soon.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="heading">Let's Connect</h2>
+    <p>Thank you for visiting my personal portfolio.</p>
+    <p>Keep learning. Keep creating. Keep exploring.</p>
+    <a href="mailto:your-email@example.com" class="btn">Contact Me</a>
+</section>
+
+<footer>
+    © 2026 Charlie G. Belardo | Personal Portfolio
+</footer>
+
+<script>
+for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 4 + 's';
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
