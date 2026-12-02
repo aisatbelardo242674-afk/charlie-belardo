@@ -141,7 +141,6 @@ section {
     font-size: 14px;
 }
 
-/* BUTTON */
 .btn {
     display: inline-block;
     margin-top: 30px;
@@ -159,28 +158,32 @@ section {
     box-shadow: 0 0 30px #647cff99;
 }
 
-/* FIXED PROFILE PICTURE */
+/* PROFILE IMAGE - TRUE CIRCLE */
 .profile {
-    width: 170px;
-    height: 170px;
-    min-width: 170px;
+    width: 150px !important;
+    height: 150px !important;
+    min-width: 150px;
+    min-height: 150px;
+    flex: 0 0 150px;
+    border: 2px solid #8096ff;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid #8096ff;
+    padding: 0;
+    background: #090e25;
     box-shadow: 0 0 30px #657bff66;
-    background: radial-gradient(circle, #28376b, #090e25);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
 }
 
 .profile img {
-    width: 100%;
-    height: 100%;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+    max-height: 100%;
     display: block;
-    border-radius: 50%;
     object-fit: cover;
     object-position: center;
+    border-radius: 50%;
+    clip-path: circle(50%);
 }
 
 .heading {
@@ -278,9 +281,11 @@ footer {
     }
 
     .profile {
-        width: 150px;
-        height: 150px;
-        min-width: 150px;
+        width: 130px !important;
+        height: 130px !important;
+        min-width: 130px;
+        min-height: 130px;
+        flex-basis: 130px;
     }
 
     section {
